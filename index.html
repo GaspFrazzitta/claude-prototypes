@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      YouTube embeds (PrepMaterial screen) throw "Error 153: Video player
+      configuration error" if the page's referrer policy is stripped or
+      set to no-referrer — can happen even with referrerPolicy set on the
+      <iframe> itself, if something upstream (browser privacy extension,
+      corporate proxy, etc.) forces a stricter default. This is the
+      documented page-level fallback.
+    -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Gasp Component Library</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

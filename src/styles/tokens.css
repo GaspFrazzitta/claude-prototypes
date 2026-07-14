@@ -1,0 +1,125 @@
+/**
+ * ---------------------------------------------------------------------------
+ * DESIGN TOKENS — sourced from Figma file "Gasp practice web"
+ * (node 3:2578, "Desktop / practice to take")
+ * ---------------------------------------------------------------------------
+ *
+ * DEVIATIONS FROM FIGMA (deliberate, by request):
+ *   - Brand color: Figma's confirmed brand purple was #a80087. Per request,
+ *     this has been overridden to #512eab throughout (button fill, brand
+ *     text, brand stroke), with hover/active shades recomputed from it.
+ *   - Typeface: Figma's confirmed family was Open Sans. Per request, this
+ *     has been overridden to Plus Jakarta Sans for heading/body/caption.
+ *   - Box borders: Figma's confirmed grays were #c6c8c8 and #dfe1e1. Per
+ *     request, every neutral box/container border now uses #d7d5e4
+ *     instead (Card, Accordion, SectionPanel, Table, SidebarNav,
+ *     HeroCard, NavBar, secondary Button, etc.) — the brand-purple
+ *     active-state stroke (tab underline / sidebar indicator) is
+ *     unaffected, since that's a semantic accent, not a box border.
+ *   These are tracked here, not as [CONFIRMED]/[INFERRED] below, since
+ *   they're intentional departures from the design file rather than gaps.
+ *
+ * Every other value below is tagged:
+ *   [CONFIRMED]  — read directly off an inspected Figma node/instance.
+ *   [INFERRED]   — not present in the nodes we inspected; filled in with a
+ *                  reasonable, documented value so the component API is
+ *                  complete. Swap these out once you inspect the missing
+ *                  variant in Figma (e.g. button "secondary"/"tertiary",
+ *                  status-tag "warning"/"error", disabled states).
+ *
+ * Source nodes inspected:
+ *   - button-default (3:3826)         → type=primary, size=md, icon=none, state=default
+ *   - status-tag (3:3813)              → 1 variant instance ("Realistic")
+ *   - tabs, horizontal (3:5459)        → underline tabs
+ *   - tabs, vertical (3:3919)          → left-border sidebar tabs
+ *   - icon-square (3:5447)             → 48px teal icon chip
+ *   - arrows/caret-up (3:5449)
+ *   - Card (3:5461)                    → practice card
+ *   - Table header + chevron (3:5445)  → accordion header
+ * ---------------------------------------------------------------------------
+ */
+
+:root {
+  /* ---------------------------------------------------------------------- */
+  /* Color — fill                                                          */
+  /* ---------------------------------------------------------------------- */
+  --color-fill-interactive-button-primary-default: #512eab; /* Brand purple — updated from Figma-confirmed #a80087 per design request */
+  --color-fill-interactive-button-primary-hover: #442791; /* ~15% darker than default */
+  --color-fill-interactive-button-primary-active: #382077; /* ~30% darker than default */
+  --color-fill-interactive-button-secondary-default: #ffffff; /* [INFERRED] outline-style secondary */
+  --color-fill-section-primary: #ffffff; /* [CONFIRMED] status-tag background */
+  --color-fill-container-secondary: #f4f5f5; /* [INFERRED] page/section background under cards */
+  --color-fill-illustration-bg: #dcf9f9; /* [CONFIRMED] card image / icon-square background */
+  --color-fill-disabled: #e5e6e6; /* [INFERRED] */
+
+  /* ---------------------------------------------------------------------- */
+  /* Color — text                                                          */
+  /* ---------------------------------------------------------------------- */
+  --color-text-primary: #101112; /* [CONFIRMED] */
+  --color-text-secondary: #282c2d; /* [CONFIRMED] */
+  --color-text-tertiary: #505759; /* [CONFIRMED] */
+  --color-text-primary-inverse: #ffffff; /* [CONFIRMED] button label on brand fill */
+  --color-text-brand: #512eab; /* Brand purple — updated from Figma-confirmed #a80087 */
+  --color-text-disabled: #9ba0a1; /* [INFERRED] */
+  --color-text-status-info: #227777; /* [CONFIRMED, decoded from 3-digit shorthand #277] status-tag label color */
+
+  /* ---------------------------------------------------------------------- */
+  /* Color — stroke                                                        */
+  /* ---------------------------------------------------------------------- */
+  --color-stroke-container-primary: #d7d5e4; /* Box border — updated from Figma-confirmed #c6c8c8 per request; used on Card, Accordion, SectionPanel, Table, SidebarNav, PeriodSelect, etc. */
+  --color-stroke-container-light: #d7d5e4; /* Box border — updated from Figma-confirmed #dfe1e1 per request; used on HeroCard, NavBar */
+  --color-stroke-interactive-brand-default: #512eab; /* Brand purple — updated from Figma-confirmed #a80087. NOT changed by the border-color request below: this is the active-state accent (tab underline / sidebar left-border), not a neutral box stroke. */
+  --color-stroke-interactive-secondary-default: #d7d5e4; /* Box border — updated from Figma-confirmed #c6c8c8 per request; secondary button border */
+
+  /* ---------------------------------------------------------------------- */
+  /* Radius                                                                */
+  /* ---------------------------------------------------------------------- */
+  --radius-interactive-circular: 80px; /* [CONFIRMED] pill button */
+  --radius-interactive-xs: 4px; /* [CONFIRMED] status-tag */
+  --radius-container-2xs: 8px; /* [CONFIRMED] accordion header top corners, icon-square */
+  --radius-container-xs: 12px; /* [CONFIRMED] Card */
+  --radius-container-sm: 16px; /* [CONFIRMED] HeroCard (nodes 3:3810, 3:4188) */
+
+  /* ---------------------------------------------------------------------- */
+  /* Spacing — "interactive" scale (controls: buttons, tags, tabs)         */
+  /* ---------------------------------------------------------------------- */
+  --space-inset-interactive-2xs: 4px; /* [CONFIRMED] status-tag vertical padding */
+  --space-inset-interactive-xs: 8px; /* [CONFIRMED] status-tag horizontal padding / Card bottom padding */
+  --space-inset-interactive-sm: 12px; /* [CONFIRMED] button vertical padding */
+  --space-inset-interactive-md: 16px; /* [CONFIRMED] horizontal-tab item padding */
+  --space-inset-interactive-lg: 20px; /* [CONFIRMED] button horizontal padding */
+  --space-inset-interactive-xl: 24px; /* [CONFIRMED] vertical/sidebar tab item padding */
+
+  /* ---------------------------------------------------------------------- */
+  /* Spacing — "container" scale (layout: cards, headers, panels)          */
+  /* ---------------------------------------------------------------------- */
+  --space-inset-container-2xs: 8px; /* [CONFIRMED] Card section-name vertical padding */
+  --space-inset-container-xs: 16px; /* [CONFIRMED] Card section-name horizontal padding */
+  --space-inset-container-sm: 24px; /* [CONFIRMED] HeroCard content gap (nodes 3:3810, 3:4188) */
+  --space-inset-container-md: 32px; /* [CONFIRMED] accordion header padding */
+
+  /* ---------------------------------------------------------------------- */
+  /* Typography                                                            */
+  /* ---------------------------------------------------------------------- */
+  --font-family-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; /* Updated from Figma-confirmed "Open Sans" */
+  --font-family-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; /* Updated from Figma-confirmed "Open Sans" */
+  --font-family-caption: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; /* Updated from Figma-confirmed "Open Sans" */
+
+  --font-size-h5: 24px; /* [CONFIRMED] HeroCard title (nodes 3:3810, 3:4188) */
+  --line-height-h5: 32px; /* [CONFIRMED] */
+
+  --font-size-h6: 20px; /* [CONFIRMED] */
+  --line-height-h6: 28px; /* [CONFIRMED] */
+
+  --font-size-b1: 18px; /* [INFERRED] one step up from b2, not inspected */
+  --line-height-b1: 28px; /* [INFERRED] */
+
+  --font-size-b2: 16px; /* [CONFIRMED] button label, tab label, card title */
+  --line-height-b2: 24px; /* [CONFIRMED] */
+
+  --font-size-c1: 14px; /* [CONFIRMED] status-tag label */
+  --line-height-c1: 20px; /* [CONFIRMED] */
+
+  --font-size-c2: 12px; /* [CONFIRMED] card meta row ("2 min | Feedback: ...") */
+  --line-height-c2: 16px; /* [CONFIRMED] */
+}

@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "./styles/tokens.css";
+
+/*
+  Plus Jakarta Sans replaces Figma's confirmed Open Sans, per request.
+  Swap this @import for a self-hosted @font-face block if you don't want
+  a Google Fonts request at runtime.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap");
+
+@layer base {
+  body {
+    @apply bg-fill-container-secondary text-text-primary antialiased;
+    font-family: var(--font-family-body);
+  }
+}
+
+/*
+ * Pearson logo (NavBar): fixed 137x48px. It's an inline SVG, so it's
+ * already resolution-independent — no 2x variant needed.
+ */
+.pearson-logo {
+  width: 137px;
+  height: 48px;
+}
