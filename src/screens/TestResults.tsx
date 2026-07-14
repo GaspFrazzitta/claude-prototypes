@@ -164,32 +164,34 @@ interface Attempt {
  *     good every time.
  * Sorted newest first.
  */
-const practiceAttempts: Attempt[] = [
-  { id: "l1-1", date: "29 Jun 2026", isoDate: "2026-06-29", skill: "listening", question: "Listen and select answers", feedback: "need-practice" },
-  { id: "l2-1", date: "30 Jun 2026", isoDate: "2026-06-30", skill: "listening", question: "Write what you hear", feedback: "need-practice" },
-  { id: "l3-1", date: "1 Jul 2026", isoDate: "2026-07-01", skill: "listening", question: "Summarize a group discussion", feedback: "need-practice" },
-  { id: "l1-2", date: "3 Jul 2026", isoDate: "2026-07-03", skill: "listening", question: "Listen and select answers", feedback: "intermediate" },
-  { id: "l2-2", date: "4 Jul 2026", isoDate: "2026-07-04", skill: "listening", question: "Write what you hear", feedback: "intermediate" },
-  { id: "l3-2", date: "5 Jul 2026", isoDate: "2026-07-05", skill: "listening", question: "Summarize a group discussion", feedback: "intermediate" },
-  { id: "w1-1", date: "7 Jul 2026", isoDate: "2026-07-07", skill: "writing", question: "Build a sentence", feedback: "good" },
-  { id: "w3-1", date: "7 Jul 2026", isoDate: "2026-07-07", skill: "writing", question: "Write an email", feedback: "good" },
-  { id: "l1-3", date: "8 Jul 2026", isoDate: "2026-07-08", skill: "listening", question: "Listen and select answers", feedback: "intermediate" },
-  { id: "w2-1", date: "8 Jul 2026", isoDate: "2026-07-08", skill: "writing", question: "Complete the sentence", feedback: "good" },
-  { id: "w4-1", date: "8 Jul 2026", isoDate: "2026-07-08", skill: "writing", question: "Type a writing sample", feedback: "good" },
-  { id: "l2-3", date: "9 Jul 2026", isoDate: "2026-07-09", skill: "listening", question: "Write what you hear", feedback: "intermediate" },
-  { id: "w1-2", date: "9 Jul 2026", isoDate: "2026-07-09", skill: "writing", question: "Build a sentence", feedback: "good" },
-  { id: "l3-3", date: "10 Jul 2026", isoDate: "2026-07-10", skill: "listening", question: "Summarize a group discussion", feedback: "intermediate" },
-  { id: "w2-2", date: "10 Jul 2026", isoDate: "2026-07-10", skill: "writing", question: "Complete the sentence", feedback: "good" },
-  { id: "w3-2", date: "10 Jul 2026", isoDate: "2026-07-10", skill: "writing", question: "Write an email", feedback: "good" },
-  { id: "w4-2", date: "11 Jul 2026", isoDate: "2026-07-11", skill: "writing", question: "Type a writing sample", feedback: "good" },
-  { id: "l3-4", date: "12 Jul 2026", isoDate: "2026-07-12", skill: "listening", question: "Summarize a group discussion", feedback: "good" },
-  { id: "w1-3", date: "12 Jul 2026", isoDate: "2026-07-12", skill: "writing", question: "Build a sentence", feedback: "good" },
-  { id: "w3-3", date: "12 Jul 2026", isoDate: "2026-07-12", skill: "writing", question: "Write an email", feedback: "good" },
-  { id: "l1-4", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "listening", question: "Listen and select answers", feedback: "good" },
-  { id: "l2-4", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "listening", question: "Write what you hear", feedback: "good" },
-  { id: "w2-3", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "writing", question: "Complete the sentence", feedback: "good" },
-  { id: "w4-3", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "writing", question: "Type a writing sample", feedback: "good" },
-].sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1));
+const practiceAttempts: Attempt[] = (
+  [
+    { id: "l1-1", date: "29 Jun 2026", isoDate: "2026-06-29", skill: "listening", question: "Listen and select answers", feedback: "need-practice" },
+    { id: "l2-1", date: "30 Jun 2026", isoDate: "2026-06-30", skill: "listening", question: "Write what you hear", feedback: "need-practice" },
+    { id: "l3-1", date: "1 Jul 2026", isoDate: "2026-07-01", skill: "listening", question: "Summarize a group discussion", feedback: "need-practice" },
+    { id: "l1-2", date: "3 Jul 2026", isoDate: "2026-07-03", skill: "listening", question: "Listen and select answers", feedback: "intermediate" },
+    { id: "l2-2", date: "4 Jul 2026", isoDate: "2026-07-04", skill: "listening", question: "Write what you hear", feedback: "intermediate" },
+    { id: "l3-2", date: "5 Jul 2026", isoDate: "2026-07-05", skill: "listening", question: "Summarize a group discussion", feedback: "intermediate" },
+    { id: "w1-1", date: "7 Jul 2026", isoDate: "2026-07-07", skill: "writing", question: "Build a sentence", feedback: "good" },
+    { id: "w3-1", date: "7 Jul 2026", isoDate: "2026-07-07", skill: "writing", question: "Write an email", feedback: "good" },
+    { id: "l1-3", date: "8 Jul 2026", isoDate: "2026-07-08", skill: "listening", question: "Listen and select answers", feedback: "intermediate" },
+    { id: "w2-1", date: "8 Jul 2026", isoDate: "2026-07-08", skill: "writing", question: "Complete the sentence", feedback: "good" },
+    { id: "w4-1", date: "8 Jul 2026", isoDate: "2026-07-08", skill: "writing", question: "Type a writing sample", feedback: "good" },
+    { id: "l2-3", date: "9 Jul 2026", isoDate: "2026-07-09", skill: "listening", question: "Write what you hear", feedback: "intermediate" },
+    { id: "w1-2", date: "9 Jul 2026", isoDate: "2026-07-09", skill: "writing", question: "Build a sentence", feedback: "good" },
+    { id: "l3-3", date: "10 Jul 2026", isoDate: "2026-07-10", skill: "listening", question: "Summarize a group discussion", feedback: "intermediate" },
+    { id: "w2-2", date: "10 Jul 2026", isoDate: "2026-07-10", skill: "writing", question: "Complete the sentence", feedback: "good" },
+    { id: "w3-2", date: "10 Jul 2026", isoDate: "2026-07-10", skill: "writing", question: "Write an email", feedback: "good" },
+    { id: "w4-2", date: "11 Jul 2026", isoDate: "2026-07-11", skill: "writing", question: "Type a writing sample", feedback: "good" },
+    { id: "l3-4", date: "12 Jul 2026", isoDate: "2026-07-12", skill: "listening", question: "Summarize a group discussion", feedback: "good" },
+    { id: "w1-3", date: "12 Jul 2026", isoDate: "2026-07-12", skill: "writing", question: "Build a sentence", feedback: "good" },
+    { id: "w3-3", date: "12 Jul 2026", isoDate: "2026-07-12", skill: "writing", question: "Write an email", feedback: "good" },
+    { id: "l1-4", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "listening", question: "Listen and select answers", feedback: "good" },
+    { id: "l2-4", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "listening", question: "Write what you hear", feedback: "good" },
+    { id: "w2-3", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "writing", question: "Complete the sentence", feedback: "good" },
+    { id: "w4-3", date: "13 Jul 2026", isoDate: "2026-07-13", skill: "writing", question: "Type a writing sample", feedback: "good" },
+  ] as Attempt[]
+).sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1));
 
 /** "Today" for the purposes of the weekly/monthly filters below. */
 const TODAY = new Date("2026-07-13");

@@ -183,7 +183,7 @@ export default function PracticeToTake() {
                 meta={["2-5 min each", "You get feedback, no scores"]}
                 cta={
                   <Button
-                    type="secondary"
+                    variant="secondary"
                     trailingIcon={<ChevronDown className="size-6" />}
                     onClick={handleBrowseQuestions}
                   >

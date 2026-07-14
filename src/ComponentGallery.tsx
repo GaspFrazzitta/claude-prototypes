@@ -41,8 +41,8 @@ export default function ComponentGallery() {
 
       <Section title="Button">
         <Button>Practice the full test</Button>
-        <Button type="secondary">Secondary</Button>
-        <Button type="tertiary">Tertiary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="tertiary">Tertiary</Button>
         <Button leadingIcon={<Play className="size-4" />}>With leading icon</Button>
         <Button trailingIcon={<ArrowRight className="size-4" />}>With trailing icon</Button>
         <Button size="sm">Small</Button>

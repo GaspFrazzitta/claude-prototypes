@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
  *   - Title: Open Sans SemiBold 24/32 (heading/H5), text-primary
  *   - Description: Open Sans Regular 14/20 (caption/C1), text-tertiary
  *   - Meta list: 2 lines, Open Sans SemiBold 12/16 (caption/C2), text-tertiary
- *   - CTA: <Button> — first instance uses type="primary", second uses
- *     type="secondary" with a trailing chevron icon. Right-aligned with
+ *   - CTA: <Button> — first instance uses variant="primary", second uses
+ *     variant="secondary" with a trailing chevron icon. Right-aligned with
  *     the text column above it (`self-end`), per request — title/
  *     description/meta stay left-aligned.
  *

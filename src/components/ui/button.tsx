@@ -19,7 +19,13 @@ import { cn } from "@/lib/utils";
  * Figma also exposes these variant axes on the component set which we
  * carry through in the prop API, with reasonable values filled in for
  * combinations we weren't able to inspect directly (marked below):
- *   - type: primary [confirmed] | secondary [confirmed, node 3:4201] | tertiary [inferred]
+ *   - variant: primary [confirmed] | secondary [confirmed, node 3:4201] | tertiary [inferred]
+ *     (Figma calls this axis "type" — renamed to "variant" here because
+ *     ButtonProps extends React.ButtonHTMLAttributes, which already has
+ *     its own native `type` attribute ("button"/"submit"/"reset"); reusing
+ *     that name created a real conflict TypeScript couldn't resolve —
+ *     every `<Button type="secondary">` call was silently being type-checked
+ *     against the native HTML attribute instead of this variant.)
  *   - size: md [confirmed] | sm | lg [inferred]
  *   - icon: none [confirmed] | leading | trailing (maps to the Figma
  *     "set-main-icon" / "set-secondary-icon" instance-swap slots)
@@ -38,7 +44,7 @@ const buttonVariants = cva(
   ],
   {
     variants: {
-      type: {
+      variant: {
         primary:
           "bg-fill-interactive-button-primary-default text-text-primary-inverse hover:bg-fill-interactive-button-primary-hover active:bg-fill-interactive-button-primary-active",
         // [CONFIRMED] node 3:4201 ("Browse questions") — white fill, 1px #c6c8c8 border, text-primary label
@@ -57,7 +63,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      type: "primary",
+      variant: "primary",
       size: "md",
     },
   },
@@ -80,7 +86,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       className,
-      type,
+      variant,
       size,
       asChild = false,
       leadingIcon,
@@ -97,7 +103,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         ref={ref}
-        className={cn(buttonVariants({ type, size }), className)}
+        className={cn(buttonVariants({ variant, size }), className)}
         disabled={disabled || isLoading}
         aria-busy={isLoading || undefined}
         {...props}

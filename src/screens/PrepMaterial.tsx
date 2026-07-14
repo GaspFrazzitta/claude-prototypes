@@ -112,7 +112,7 @@ export default function PrepMaterial() {
                         and writing, or speaking and listening. You can expect a comprehensive
                         assessment of your English language skills.
                       </p>
-                      <Button type="secondary" asChild>
+                      <Button variant="secondary" asChild>
                         <a href="https://pteexpress.pearson.com/ENG/test-format" target="_blank" rel="noopener noreferrer">
                           Learn more
                         </a>

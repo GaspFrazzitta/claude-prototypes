@@ -1,5 +1,5 @@
 import * as React from "react";
-import { skillColor, skillPastelColor, skillLabel, type Skill } from "@/components/ui/skill-progress-chart";
+import { skillPastelColor, skillLabel, type Skill } from "@/components/ui/skill-progress-chart";
 import { cn } from "@/lib/utils";
 
 /**
